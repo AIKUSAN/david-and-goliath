@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>David and Goliath in eight scenes</title>
+<meta name="claude:search" content="The story of David and Goliath and what came after, from 1 Samuel 17 and 18, as a page you scroll through. Scrolling moves eight oil-painting-style film clips forwards and backwards: the brook, the champion, the stone, the fall, the sword, the tent, Jonathan’s robe and the women’s song. Bible verses appear beside each picture, with the whole passage at the end. A scrollytelling Bible story website with sound.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+/* the lettering is fetched without holding up the page: should Google Fonts not answer, everything else still appears */
+window.lettering = new Promise((done) => {
+  const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@500;700&family=IM+Fell+French+Canon&family=IM+Fell+Great+Primer&display=swap', onerror: done,
+    onload: () => Promise.all(['20px "IM Fell Great Primer"', '20px "IM Fell French Canon"', '700 20px "Alegreya Sans"', '20px "Alegreya"'].map((f) => document.fonts.load(f))).then(done, done) });
+  document.head.append(l);
+});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("opening");
+</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@500;700&family=IM+Fell+French+Canon&family=IM+Fell+Great+Primer&display=swap"></noscript>
+</head>
+<body>
+<div id="splash">
+  <canvas aria-hidden="true"></canvas>
+  <p role="progressbar" aria-label="Loading the pictures" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">David put his hand in his bag, took a stone, and slung it</p>
+</div>
+<main id="story">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="bar"><a class="name" href="#cover">David and Goliath</a><div><a href="#passage">Read the whole passage</a><button type="button" id="sound-switch" aria-pressed="false"><i aria-hidden="true"></i>Sound</button></div></div>
+    <section class="scene" id="cover" data-clip="cover" data-side="left" aria-label="Opening">
+      <figure><img src="stills/cover.jpg" width="1920" height="1080" alt="Goliath, a giant in bronze armour and a red cloak, looks down at David, who stands with his back to us and swings a sling."></figure>
+      <div class="words">
+        <div class="beat open"><h1>David and <b>Goliath</b></h1><p class="sub">Eight moving pictures, told in the words of the first book of Samuel.</p>
+          <p class="start"><a class="begin" href="#brook" data-sound>Begin with sound</a><a class="begin plain" href="#brook">Begin<span> without sound</span></a></p></div>
+      </div>
+    </section>
+    <section class="scene" id="brook" data-clip="brook" data-side="left" aria-label="The brook">
+      <figure><img src="stills/brook.jpg" width="1600" height="900" alt="David, a curly-haired young man in a pale tunic, kneels beside a stony brook under a stormy sky. He lifts a wet stone from the water with one hand and holds more smooth stones in the other. His shepherd’s staff lies on the rocks beside him." loading="lazy"></figure>
+      <div class="words">
+        <h2>The brook</h2>
+        <blockquote class="beat"><p>A champion out of the camp of the Philistines named Goliath, of Gath, whose height was six cubits and a span went out.</p><cite>1 Samuel 17:4</cite></blockquote>
+        <blockquote class="beat" data-hold="0.9"><p>The Philistine said, “I defy the armies of Israel today! Give me a man, that we may fight together!”</p><cite>1 Samuel 17:10</cite></blockquote>
+        <blockquote class="beat" data-hold="0.8"><p>The Philistine came near morning and evening, and presented himself forty days.</p><cite>1 Samuel 17:16</cite></blockquote>
+        <blockquote class="beat" data-hold="0.9"><p>David said to Saul, “Let no man’s heart fail because of him. Your servant will go and fight with this Philistine.”</p><cite>1 Samuel 17:32</cite></blockquote>
+        <blockquote class="beat" data-hold="1.3"><p>He took his staff in his hand, and chose for himself five smooth stones out of the brook, and put them in the pouch of his shepherd’s bag which he had. His sling was in his hand; and he came near to the Philistine.</p><cite>1 Samuel 17:40</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="champion" data-clip="valley" data-side="left" aria-label="The champion">
+      <figure><img src="stills/valley.jpg" width="1600" height="900" alt="In a rocky valley under dark clouds Goliath, a giant in a bronze helmet, scale armour and shin guards, stands holding a tall spear, a shield bearer behind him. David, seen from behind in a pale tunic, swings a sling. Rows of soldiers wait in the distance." loading="lazy"></figure>
+      <div class="words">
+        <h2>The champion</h2>
+        <blockquote class="beat" data-gap="0.35" data-hold="1.1"><p>When the Philistine looked around, and saw David, he disdained him; for he was but a youth, and ruddy, and had a good looking face.</p><cite>1 Samuel 17:42</cite></blockquote>
+        <blockquote class="beat" data-hold="0.9"><p>The Philistine said to David, “Am I a dog, that you come to me with sticks?”</p><cite>1 Samuel 17:43</cite></blockquote>
+        <blockquote class="beat" data-hold="1.3"><p>Then David said to the Philistine, “You come to me with a sword, with a spear, and with a javelin; but I come to you in the name of Yahweh of Armies, the God of the armies of Israel, whom you have defied.</p><cite>1 Samuel 17:45</cite></blockquote>
+        <blockquote class="beat" data-hold="1.1"><p>… all this assembly may know that Yahweh doesn’t save with sword and spear; for the battle is Yahweh’s, and he will give you into our hand.”</p><cite>1 Samuel 17:47</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="stone" data-clip="throw" data-side="right" aria-label="The stone">
+      <figure><img src="stills/throw.jpg" width="1600" height="900" alt="David raises his sling as Goliath strides toward him. In the moving picture the stone strikes Goliath’s helmet in a burst of light, and the giant reels back shouting." loading="lazy"></figure>
+      <div class="words">
+        <h2>The stone</h2>
+        <blockquote class="beat"><p>When the Philistine arose, and walked and came near to meet David, David hurried, and ran toward the army to meet the Philistine.</p><cite>1 Samuel 17:48</cite></blockquote>
+        <blockquote class="beat" data-hold="1.2"><p><span>David put his hand in his bag,</span><span> took a stone,</span><span> and slung it,</span></p><cite>1 Samuel 17:49</cite></blockquote>
+        <blockquote class="beat" data-gap="0.7" data-hold="1.1"><p>and struck the Philistine in his forehead.</p><cite>1 Samuel 17:49</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="fall" data-clip="collapse" data-side="left" aria-label="The fall">
+      <figure><img src="stills/collapse.jpg" width="1600" height="900" alt="Goliath crashes face down in a cloud of dust, his shield tumbling beside him. David stands with his back to us, the sling hanging from his hand, while two armies watch from the hillsides." loading="lazy"></figure>
+      <div class="words">
+        <h2>The fall</h2>
+        <blockquote class="beat"><p>The stone sank into his forehead, and he fell on his face to the earth.</p><cite>1 Samuel 17:49</cite></blockquote>
+        <blockquote class="beat" data-gap="0.5" data-hold="1.2"><p>So David prevailed over the Philistine with a sling and with a stone, and struck the Philistine, and killed him; but there was no sword in the hand of David.</p><cite>1 Samuel 17:50</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="sword" data-clip="sword" data-side="right" aria-label="The sword">
+      <figure><img src="stills/sword.jpg" width="1600" height="900" alt="David stands on a rock and lifts a broad golden sword toward sunlight breaking through dark clouds. Behind him Israel’s soldiers raise their arms along a ridge." loading="lazy"></figure>
+      <div class="words">
+        <h2>The sword</h2>
+        <blockquote class="beat" data-hold="1.1"><p>Then David ran, stood over the Philistine, took his sword, drew it out of its sheath, killed him, and cut off his head with it.</p><cite>1 Samuel 17:51</cite></blockquote>
+        <blockquote class="beat" data-hold="1.3"><p>When the Philistines saw that their champion was dead, they fled. The men of Israel and of Judah arose and shouted, and pursued the Philistines as far as Gai and to the gates of Ekron.</p><cite>1 Samuel 17:51–52</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="tent" data-clip="tent" data-side="right" aria-label="The tent">
+      <figure><img src="stills/tent.jpg" width="1600" height="900" alt="David kneels in a lamplit tent at dusk, one hand on a coat of bronze scales and the other on the great sword that lies across a wooden chest." loading="lazy"></figure>
+      <div class="words">
+        <h2>The tent</h2>
+        <blockquote class="beat" data-hold="1.1"><p>David took the head of the Philistine, and brought it to Jerusalem; but he put his armor in his tent.</p><cite>1 Samuel 17:54</cite></blockquote>
+        <blockquote class="beat" data-hold="1.1"><p>Saul said to him, “Whose son are you, you young man?” David answered, “I am the son of your servant Jesse the Bethlehemite.”</p><cite>1 Samuel 17:58</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="robe" data-clip="colonnade" data-side="right" aria-label="The robe">
+      <figure><img src="stills/colonnade.jpg" width="1600" height="900" alt="Under a stone colonnade in evening light Jonathan, bearded and in bronze scale armour, draws a red, gold-edged robe around David’s shoulders. A bow hangs at David’s side." loading="lazy"></figure>
+      <div class="words">
+        <h2>The robe</h2>
+        <blockquote class="beat" data-hold="1.1"><p>When he had finished speaking to Saul, the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul.</p><cite>1 Samuel 18:1</cite></blockquote>
+        <blockquote class="beat" data-hold="1.2"><p>Jonathan stripped himself of the robe that was on him, and gave it to David, and his clothing, even including his sword, his bow, and his sash.</p><cite>1 Samuel 18:4</cite></blockquote>
+      </div>
+    </section>
+    <section class="scene" id="song" data-clip="path" data-side="below" data-end="0" aria-label="The song">
+      <figure><img src="stills/path.jpg" width="1600" height="900" alt="David, wearing the red robe, walks toward us down a stone road at sunset. Women with tambourines, clapping children and a cheering crowd line both sides, below a walled city." loading="lazy"></figure>
+      <div class="words">
+        <h2>The song</h2>
+        <blockquote class="beat" data-hold="1.2"><p>As they came, when David returned from the slaughter of the Philistine, the women came out of all the cities of Israel, singing and dancing, to meet king Saul, with tambourines, with joy, and with instruments of music.</p><cite>1 Samuel 18:6</cite></blockquote>
+        <blockquote class="beat" data-hold="1.3"><p><span>The women sang to one another as they played, and said, </span><span>“Saul has slain his thousands, </span><span>and David his ten thousands.”</span></p><cite>1 Samuel 18:7</cite></blockquote>
+        <blockquote class="beat" data-hold="0.8"><p>Saul watched David from that day and forward.</p><cite>1 Samuel 18:9</cite></blockquote>
+      </div>
+    </section>
+    <p class="load" hidden></p>
+    <p class="hint" aria-hidden="true">Keep scrolling</p>
+    <ol class="route" aria-label="Scenes"><li><a href="#brook">The brook</a></li><li><a href="#champion">The champion</a></li><li><a href="#stone">The stone</a></li><li><a href="#fall">The fall</a></li><li><a href="#sword">The sword</a></li><li><a href="#tent">The tent</a></li><li><a href="#robe">The robe</a></li><li><a href="#song">The song</a></li></ol>
+  </div>
+</main>
+<nav class="frieze" aria-label="Go back to a scene"><a href="#brook"><img src="plates/brook.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:40% 30%"><span>The brook</span></a><a href="#champion"><img src="plates/champion.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:14% 30%"><span>The champion</span></a><a href="#stone"><img src="plates/stone.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:54% 30%"><span>The stone</span></a><a href="#fall"><img src="plates/fall.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:40% 30%"><span>The fall</span></a><a href="#sword"><img src="plates/sword.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:66% 30%"><span>The sword</span></a><a href="#tent"><img src="plates/tent.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:56% 30%"><span>The tent</span></a><a href="#robe"><img src="plates/robe.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:52% 30%"><span>The robe</span></a><a href="#song"><img src="plates/song.jpg" width="880" height="1100" alt="" loading="lazy" style="object-position:46% 30%"><span>The song</span></a></nav>
+<section id="credits" aria-label="Credits">
+  <div class="end">
+    <p class="title">David and <b>Goliath</b></p>
+    <p class="start"><a class="begin" href="#cover">Watch it again</a><a class="begin plain" href="#passage">Read the whole passage</a></p>
+  </div>
+  <dl>
+    <dt>Created by</dt><dd class="by">Lorenz Tazan</dd>
+    <dt>Words</dt><dd>1 Samuel 17:1 to 18:9, word for word from the World English Bible, which is in the public domain.</dd>
+    <dt>Pictures</dt><dd>Made with an AI video tool. They are an imagining, not a record: the text says little about the places and the faces, and nothing about David lifting the sword to the sky.</dd>
+    <dt>Music</dt><dd>One tune in nine settings, composed and played by computer for this page.</dd>
+    <dt>Sound</dt><dd>From the moving pictures themselves, cut so that it follows your scrolling.</dd>
+  </dl>
+</section>
+<section id="passage">
+  <header><h2>The whole passage</h2>
+    <nav aria-label="Parts of the passage"><a href="#read-valley">The valley</a><a href="#read-son">The youngest son</a><a href="#read-king">Before the king</a><a href="#read-brook">The brook</a><a href="#read-champion">The champion</a><a href="#read-stone">The stone</a><a href="#read-sword">The sword</a><a href="#read-tent">The tent</a><a href="#read-robe">The robe</a><a href="#read-song">The song</a></nav></header>
+  <article class="part" id="read-valley">
+    <figure><div><img src="plates/valley.jpg" width="880" height="1100" alt="Goliath stands in the dust in a bronze helmet, scale armour and shin guards, a tall spear in his hand and a dark red cloak behind him." loading="lazy"></div></figure>
+    <div class="text">
+      <h3>The valley</h3><p class="ref">1 Samuel 17:1–11</p>
+        <p><b>1</b>Now the Philistines gathered together their armies to battle; and they were gathered together at Socoh, which belongs to Judah, and encamped between Socoh and Azekah, in Ephesdammim.</p>
+        <p><b>2</b>Saul and the men of Israel were gathered together, and encamped in the valley of Elah, and set the battle in array against the Philistines.</p>
+        <p><b>3</b>The Philistines stood on the mountain on the one side, and Israel stood on the mountain on the other side: and there was a valley between them.</p>
+        <p><b>4</b>A champion out of the camp of the Philistines named Goliath, of Gath, whose height was six cubits and a span went out.</p>
+        <p><b>5</b>He had a helmet of brass on his head, and he wore a coat of mail; and the weight of the coat was five thousand shekels of brass.</p>
+        <p><b>6</b>He had brass shin armor on his legs, and a brass javelin between his shoulders.</p>
+        <p><b>7</b>The staff of his spear was like a weaver’s beam; and his spear’s head weighed six hundred shekels of iron. His shield bearer went before him.</p>
+        <p><b>8</b>He stood and cried to the armies of Israel, and said to them, “Why have you come out to set your battle in array? Am I not a Philistine, and you servants to Saul? Choose a man for yourselves, and let him come down to me.</p>
+        <p><b>9</b>If he is able to fight with me and kill me, then will we be your servants; but if I prevail against him and kill him, then you will be our servants and serve us.”</p>
+        <p><b>10</b>The Philistine said, “I defy the armies of Israel today! Give me a man, that we may fight together!”</p>
+        <p><b>11</b>When Saul and all Israel heard those words of the Philistine, they were dismayed, and greatly afraid.</p>
+    </div>
+  </article>
+  <article class="part" id="read-son">
+    <figure><div><img src="plates/son.jpg" width="880" height="1100" alt="Dry grass, olive trees and a stony stream below bare hills, with sunbeams breaking through dark clouds." loading="lazy"></div></figure>
+    <div class="text">
+      <h3>The youngest son</h3><p class="ref">1 Samuel 17:12–31</p>
+        <p><b>12</b>Now David was the son of that Ephrathite of Bethlehem Judah, whose name was Jesse; and he had eight sons. The man was an elderly old man in the days of Saul.</p>
+        <p><b>13</b>The three oldest sons of Jesse had gone after Saul to the battle: and the names of his three sons who went to the battle were Eliab the firstborn, and next to him Abinadab, and the third Shammah.</p>
+        <p><b>14</b>David was the youngest; and the three oldest followed Saul.</p>
+        <p><b>15</b>Now David went back and forth from Saul to feed his father’s sheep at Bethlehem.</p>
+        <p><b>16</b>The Philistine came near morning and evening, and presented himself forty days.</p>
+        <p><b>17</b>Jesse said to David his son, “Now take for your brothers an ephah of this parched grain, and these ten loaves, and carry them quickly to the camp to your brothers;</p>
+        <p><b>18</b>and bring these ten cheeses to the captain of their thousand, and see how your brothers are doing, and bring back news.”</p>
+        <p><b>19</b>Now Saul, and they, and all the men of Israel, were in the valley of Elah, fighting with the Philistines.</p>
+        <p><b>20</b>David rose up early in the morning, and left the sheep with a keeper, and took and went, as Jesse had commanded him. He came to the place of the wagons, as the army which was going out to the fight shouted for the battle.</p>
+        <p><b>21</b>Israel and the Philistines put the battle in array, army against army.</p>
+        <p><b>22</b>David left his baggage in the hand of the keeper of the baggage, and ran to the army, and came and greeted his brothers.</p>
+        <p><b>23</b>As he talked with them, behold, the champion, the Philistine of Gath, Goliath by name, came up out of the ranks of the Philistines, and said the same words; and David heard them.</p>
+        <p><b>24</b>All the men of Israel, when they saw the man, fled from him, and were terrified.</p>
+        <p><b>25</b>The men of Israel said, “Have you seen this man who has come up? He has surely come up to defy Israel. The king will give great riches to the man who kills him, and will give him his daughter, and make his father’s house free in Israel.”</p>
+        <p><b>26</b>David spoke to the men who stood by him, saying, “What shall be done to the man who kills this Philistine, and takes away the reproach from Israel? For who is this uncircumcised Philistine, that he should defy the armies of the living God?”</p>
+        <p><b>27</b>The people answered him in this way, saying, “So shall it be done to the man who kills him.”</p>
+        <p><b>28</b>Eliab his oldest brother heard when he spoke to the men; and Eliab’s anger burned against David, and he said, “Why have you come down? With whom have you left those few sheep in the wilderness? I know your pride, and the naughtiness of your heart; for you have come down that you might see the battle.”</p>
+        <p><b>29</b>David said, “What have I now done? Is there not a cause?”</p>
+        <p><b>30</b>He turned away from him toward another, and spoke like that again; and the people answered him again the same way.</p>
+        <p><b>31</b>When the words were heard which David spoke, they rehearsed them before Saul; and he sent for him.</p>
+    </div>
+  </article>
+  <article class="part" id="read-king">
+    <figure><div><img src="plates/king.jpg" width="880" height="1100" alt="David close up, a young man with brown curls, looking down." loading="lazy"></div></figure>
+    <div class="text">
+      <h3>Before the king</h3><p class="ref">1 Samuel 17:32–39</p>
+        <p><b>32</b>David said to Saul, “Let no man’s heart fail because of him. Your servant will go and fight with this Philistine.”</p>
+        <p><b>33</b>Saul said to David, “You are not able to go against this Philistine to fight with him; for you are but a youth, and he a man of war from his youth.”</p>
+        <p><b>34</b>David said to Saul, “Your servant was keeping his father’s sheep; and when a lion or a bear came, and took a lamb out of the flock,</p>
+        <p><b>35</b>I went out after him, and struck him, and rescued it out of his mouth. When he arose against me, I caught him by his beard, and struck him, and killed him.</p>
+        <p><b>36</b>Your servant struck both the lion and the bear. This uncircumcised Philistine shall be as one of them, since he has defied the armies of the living God.”</p>
+        <p><b>37</b>David said, “Yahweh who delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine.” Saul said to David, “Go! Yahweh will be with you.”</p>
+        <p><b>38</b>Saul dressed David with his clothing. He put a helmet of brass on his head, and he clad him with a coat of mail.</p>
+        <p><b>39</b>David strapped his sword on his clothing, and he tried to move; for he had not tested it. David said to Saul, “I can’t go with these; for I have not tested them.” Then David took them off.</p>
+    </div>
+  </article>
+  <article class="part" id="read-brook">
+    <figure><div><img src="plates/brook.jpg" width="880" height="1100" alt="David kneels by the brook with smooth stones in both hands." loading="lazy"></div><figcaption><a href="#brook" aria-label="Watch this scene: The brook">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The brook</h3><p class="ref">1 Samuel 17:40–41</p>
+        <p><b>40</b>He took his staff in his hand, and chose for himself five smooth stones out of the brook, and put them in the pouch of his shepherd’s bag which he had. His sling was in his hand; and he came near to the Philistine.</p>
+        <p><b>41</b>The Philistine walked and came near to David; and the man who bore the shield went before him.</p>
+    </div>
+  </article>
+  <article class="part" id="read-champion">
+    <figure><div><img src="plates/champion.jpg" width="880" height="1100" alt="Goliath towers over the path. David, seen from behind, whirls his sling." loading="lazy"></div><figcaption><a href="#champion" aria-label="Watch this scene: The champion">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The champion</h3><p class="ref">1 Samuel 17:42–47</p>
+        <p><b>42</b>When the Philistine looked around, and saw David, he disdained him; for he was but a youth, and ruddy, and had a good looking face.</p>
+        <p><b>43</b>The Philistine said to David, “Am I a dog, that you come to me with sticks?” The Philistine cursed David by his gods.</p>
+        <p><b>44</b>The Philistine said to David, “Come to me, and I will give your flesh to the birds of the sky, and to the animals of the field.”</p>
+        <p><b>45</b>Then David said to the Philistine, “You come to me with a sword, with a spear, and with a javelin; but I come to you in the name of Yahweh of Armies, the God of the armies of Israel, whom you have defied.</p>
+        <p><b>46</b>Today, Yahweh will deliver you into my hand. I will strike you, and take your head from off you. I will give the dead bodies of the army of the Philistines today to the birds of the sky, and to the wild animals of the earth; that all the earth may know that there is a God in Israel,</p>
+        <p><b>47</b>and that all this assembly may know that Yahweh doesn’t save with sword and spear; for the battle is Yahweh’s, and he will give you into our hand.”</p>
+    </div>
+  </article>
+  <article class="part" id="read-stone">
+    <figure><div><img src="plates/stone.jpg" width="880" height="1100" alt="The stone flies towards Goliath’s head under a stormy sky." loading="lazy"></div><figcaption><a href="#stone" aria-label="Watch this scene: The stone">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The stone</h3><p class="ref">1 Samuel 17:48–50</p>
+        <p><b>48</b>When the Philistine arose, and walked and came near to meet David, David hurried, and ran toward the army to meet the Philistine.</p>
+        <p><b>49</b>David put his hand in his bag, took a stone, and slung it, and struck the Philistine in his forehead. The stone sank into his forehead, and he fell on his face to the earth.</p>
+        <p><b>50</b>So David prevailed over the Philistine with a sling and with a stone, and struck the Philistine, and killed him; but there was no sword in the hand of David.</p>
+    </div>
+  </article>
+  <article class="part" id="read-sword">
+    <figure><div><img src="plates/sword.jpg" width="880" height="1100" alt="David lifts a great sword into the sunbeams while the army cheers on the hill behind him." loading="lazy"></div><figcaption><a href="#sword" aria-label="Watch this scene: The sword">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The sword</h3><p class="ref">1 Samuel 17:51–53</p>
+        <p><b>51</b>Then David ran, stood over the Philistine, took his sword, drew it out of its sheath, killed him, and cut off his head with it. When the Philistines saw that their champion was dead, they fled.</p>
+        <p><b>52</b>The men of Israel and of Judah arose and shouted, and pursued the Philistines as far as Gai and to the gates of Ekron. The wounded of the Philistines fell down by the way to Shaaraim, even to Gath and to Ekron.</p>
+        <p><b>53</b>The children of Israel returned from chasing after the Philistines and they plundered their camp.</p>
+    </div>
+  </article>
+  <article class="part" id="read-tent">
+    <figure><div><img src="plates/tent.jpg" width="880" height="1100" alt="By lamplight David lays the great sword on bronze scale armour in his tent, with the sun going down outside." loading="lazy"></div><figcaption><a href="#tent" aria-label="Watch this scene: The tent">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The tent</h3><p class="ref">1 Samuel 17:54–58</p>
+        <p><b>54</b>David took the head of the Philistine, and brought it to Jerusalem; but he put his armor in his tent.</p>
+        <p><b>55</b>When Saul saw David go out against the Philistine, he said to Abner, the captain of the army, “Abner, whose son is this youth?” Abner said, “As your soul lives, O king, I can’t tell.”</p>
+        <p><b>56</b>The king said, “Inquire whose son the young man is!”</p>
+        <p><b>57</b>As David returned from the slaughter of the Philistine, Abner took him and brought him before Saul with the head of the Philistine in his hand.</p>
+        <p><b>58</b>Saul said to him, “Whose son are you, you young man?” David answered, “I am the son of your servant Jesse the Bethlehemite.”</p>
+    </div>
+  </article>
+  <article class="part" id="read-robe">
+    <figure><div><img src="plates/robe.jpg" width="880" height="1100" alt="Jonathan lays his red robe around David’s shoulders." loading="lazy"></div><figcaption><a href="#robe" aria-label="Watch this scene: The robe">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The robe</h3><p class="ref">1 Samuel 18:1–5</p>
+        <p><b>1</b>When he had finished speaking to Saul, the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul.</p>
+        <p><b>2</b>Saul took him that day, and would let him go no more home to his father’s house.</p>
+        <p><b>3</b>Then Jonathan and David made a covenant, because he loved him as his own soul.</p>
+        <p><b>4</b>Jonathan stripped himself of the robe that was on him, and gave it to David, and his clothing, even including his sword, his bow, and his sash.</p>
+        <p><b>5</b>David went out wherever Saul sent him, and behaved himself wisely; and Saul set him over the men of war. It was good in the sight of all the people, and also in the sight of Saul’s servants.</p>
+    </div>
+  </article>
+  <article class="part" id="read-song">
+    <figure><div><img src="plates/song.jpg" width="880" height="1100" alt="David walks down a stone road in the red robe between women with tambourines." loading="lazy"></div><figcaption><a href="#song" aria-label="Watch this scene: The song">Watch this scene</a></figcaption></figure>
+    <div class="text">
+      <h3>The song</h3><p class="ref">1 Samuel 18:6–9</p>
+        <p><b>6</b>As they came, when David returned from the slaughter of the Philistine, the women came out of all the cities of Israel, singing and dancing, to meet king Saul, with tambourines, with joy, and with instruments of music.</p>
+        <p><b>7</b>The women sang to one another as they played, and said, “Saul has slain his thousands, and David his ten thousands.”</p>
+        <p><b>8</b>Saul was very angry, and this saying displeased him. He said, “They have ascribed to David ten thousands, and to me they have ascribed only thousands. What can he have more but the kingdom?”</p>
+        <p><b>9</b>Saul watched David from that day and forward.</p>
+    </div>
+  </article>
+</section>
+<footer><a href="#cover">Back to the beginning</a></footer>
+<script src="splash.js"></script>
+<script src="clips.js"></script>
+<script src="story.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

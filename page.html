@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>David and Goliath in eight scenes</title>
+<meta name="claude:search" content="The story of David and Goliath and what came after, from 1 Samuel 17 and 18, as a page you scroll through. Scrolling moves eight oil-painting-style film clips forwards and backwards: the brook, the champion, the stone, the fall, the sword, the tent, Jonathan’s robe and the women’s song. Bible verses appear beside each picture, with the whole passage at the end. A scrollytelling Bible story website with sound.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+/* the lettering is fetched without holding up the page: should Google Fonts not answer, everything else still appears */
+window.lettering = new Promise((done) => {
+  const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@500;700&family=IM+Fell+French+Canon&family=IM+Fell+Great+Primer&display=swap', onerror: done,
+    onload: () => Promise.all(['20px "IM Fell Great Primer"', '20px "IM Fell French Canon"', '700 20px "Alegreya Sans"', '20px "Alegreya"'].map((f) => document.fonts.load(f))).then(done, done) });
+  document.head.append(l);
+});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("opening");
+</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@500;700&family=IM+Fell+French+Canon&family=IM+Fell+Great+Primer&display=swap"></noscript>
+</head>
+<body>
+<div id="splash">
+  <canvas aria-hidden="true"></canvas>
+  <p role="progressbar" aria-label="Loading the pictures" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">David put his hand in his bag, took a stone, and slung it</p>
+</div>
+<main id="story">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="bar"><a class="name" href="#cover">David and Goliath</a><div><a href="#passage">Read the whole passage</a><button type="button" id="sound-switch" aria-pressed="false"><i aria-hidden="true"></i>Sound</button></div></div><!--scenes-->
+    <p class="load" hidden></p>
+    <p class="hint" aria-hidden="true">Keep scrolling</p>
+    <ol class="route" aria-label="Scenes"><!--route--></ol>
+  </div>
+</main>
+<nav class="frieze" aria-label="Go back to a scene"><!--frieze--></nav>
+<section id="credits" aria-label="Credits">
+  <div class="end">
+    <p class="title">David and <b>Goliath</b></p>
+    <p class="start"><a class="begin" href="#cover">Watch it again</a><a class="begin plain" href="#passage">Read the whole passage</a></p>
+  </div>
+  <dl>
+    <dt>Created by</dt><dd class="by">Lorenz Tazan</dd>
+    <dt>Words</dt><dd>1 Samuel 17:1 to 18:9, word for word from the World English Bible, which is in the public domain.</dd>
+    <dt>Pictures</dt><dd>Made with an AI video tool. They are an imagining, not a record: the text says little about the places and the faces, and nothing about David lifting the sword to the sky.</dd>
+    <dt>Music</dt><dd>One tune in nine settings, composed and played by computer for this page.</dd>
+    <dt>Sound</dt><dd>From the moving pictures themselves, cut so that it follows your scrolling.</dd>
+  </dl>
+</section>
+<section id="passage">
+  <header><h2>The whole passage</h2>
+    <nav aria-label="Parts of the passage"><!--parts--></nav></header><!--text-->
+</section>
+<footer><a href="#cover">Back to the beginning</a></footer>
+<script src="splash.js"></script>
+<script src="clips.js"></script>
+<script src="story.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>
