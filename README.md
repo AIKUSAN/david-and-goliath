@@ -29,6 +29,12 @@ Then open <http://localhost:8745>. There is nothing to install and no build step
 
 Five parts of the story have no clip yet. Prompts for them are in [missing-scenes-prompts.md](missing-scenes-prompts.md).
 
+## How the scrolling works
+
+Within a scene, scrolling picks the frame of the clip, the camera and the line of text. After the last line the clip plays to its end in full view and rests for a moment.
+
+Passing the end of a scene sets off the change to the next one. The change plays by itself in a little over a second, so a mouse wheel cannot make it stutter or leave it halfway; going back turns it round. The lengths are the four numbers at the top of `live()` in `story.js`: `LEAD`, `TAIL`, `REST` and `CHANGE`.
+
 ## Files
 
 | File | What it does |

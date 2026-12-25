@@ -1,6 +1,6 @@
 /* What the page needs to know about each clip. Positions are parts of the picture's width and height (0 to 1).
    Places in a scene are counted in lines of text: 2.5 is halfway through the third line, -1 the scene's start, 99 its end.
-   frames: [place, frame of the clip]  the clip can run fast where nobody stops to read
+   frames: [place, frame of the clip]  the clip can run fast where nobody stops to read. After the last line it plays to its end in full view and rests; only then does the next scene come
    wide:   [place, zoom, centre x, centre y]  the camera beside a column of text
    track:  [frame, centre x]  where to look when the screen shows only part of the width */
 window.CLIPS = {
@@ -9,7 +9,7 @@ window.CLIPS = {
     cover: { still: true, frames: [[0, 0]], wide: [[-1, 1.05, .4, .5], [99, 1.12, .4, .47]], track: [[0, .52]] },
     brook: {
       low: .85,
-      frames: [[-1, 12], [1, 15], [1.9, 20], [2.1, 34], [3, 38], [4, 46], [4.9, 89], [99, 95]],   /* 22 to 32 is a blur: pass it quickly */
+      frames: [[-1, 12], [1, 15], [1.9, 20], [2.1, 34], [3, 38], [4, 46], [4.9, 74], [99, 95]],   /* 22 to 32 is a blur: pass it quickly */
       wide: [[-1, 1, .41, .5], [.8, 1, .41, .5], [2, 1.12, .40, .5], [4.6, 1.2, .42, .52], [99, 1.1, .42, .5]],
       track: [[0, .52], [95, .55]],
     },
@@ -24,7 +24,7 @@ window.CLIPS = {
       track: [[0, .5], [12, .51], [24, .56], [36, .66], [48, .65], [60, .58], [72, .52], [95, .49]],
     },
     collapse: {                                        /* frames 10 to 55 are the crash: quick, and no words to stop at */
-      frames: [[-1, 0], [.99, 9], [1.06, 57], [1.95, 91], [99, 95]],
+      frames: [[-1, 0], [.99, 9], [1.06, 57], [1.95, 84], [99, 95]],
       wide: [[-1, 1, .42, .5], [.9, 1, .40, .5], [99, 1.03, .42, .5]],
       track: [[0, .5], [48, .51], [95, .52]],
     },
