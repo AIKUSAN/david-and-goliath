@@ -1,4 +1,4 @@
-/* The splash: a stone whirled in a sling. The brushed ring of light closes as the page loads; then the stone is let go. */
+/* The splash: a stone whirled in a sling. The brushed ring of light closes as the page loads. Then the stone is let go. */
 {
 const canvas = document.querySelector('#splash canvas'), gl = document.documentElement.classList.contains('opening') && canvas.getContext('webgl', { alpha: false, antialias: false });
 if (gl) {
@@ -8,6 +8,7 @@ if (gl) {
   gl.attachShader(p, shader(gl.FRAGMENT_SHADER, `precision highp float;
 uniform vec2 R; uniform float H, P, L, T;            /* size, angle of the stone, loaded 0 to 1, let go 0 to 1, seconds */
 const float RING = .30, TILT = .36;
+/* hash and noise adapted from Noise - value - 3D, Copyright (c) 2013 Inigo Quilez, MIT License (full text in THIRD-PARTY.txt), https://www.shadertoy.com/view/4sfGzS */
 float hash(vec3 p){ p = fract(p*.3183099+vec3(.1,.17,.13)); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
   return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),

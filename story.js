@@ -4,7 +4,7 @@
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
-/* value of a row of [position, ...numbers] at p; eased between rows for the camera, straight for frames */
+/* value of a row of [position, ...numbers] at p: eased between rows for the camera, straight for frames */
 const along = (rows, p, f = (t) => t) => {
   let i = rows.findIndex((r) => r[0] > p);
   if (i < 0) return rows.at(-1).slice(1);
@@ -53,7 +53,7 @@ function live() {
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision highp float;
 varying vec2 u; uniform sampler2D A, B, N, A0, B0; uniform vec4 ra, rb; uniform float m, T, shape, dim, ka, kb;
 float dust(vec2 p){ return texture2D(N,p).r*.55 + texture2D(N,p*2.3+.37).g*.3 + texture2D(N,p*5.1+.71).b*.15; }
-/* r = centre and half-size of the part of the clip in view. Past its edge the picture is mirrored; the text shade covers that. */
+/* r = centre and half-size of the part of the clip in view. Past its edge the picture is mirrored, and the text shade covers that. */
 vec2 view(vec4 r, vec2 q){ vec2 p = abs(r.xy + (q-.5)*2.*r.zw); return 1.-abs(1.-p); }
 /* the frame before melts into this one, so a clip that is scrolled slowly does not step */
 vec3 one(vec2 p){ vec3 c = texture2D(A,p).rgb; return ka < 1. ? mix(texture2D(A0,p).rgb, c, ka) : c; }
@@ -192,7 +192,7 @@ void main(){
     const q = clamp(p, 0, total); let i = scenes.findIndex((s) => q < s.start + s.len); if (i < 0) i = scenes.length - 1;
     if (shown === null || (i && !shown && !pair && now < rise)) shown = i;      /* nothing was on the screen yet */
     const up = shown || pair ? 1 : clamp((now - rise) / 2600); if (up === 1) change(i, dt); else if (i) rise -= dt * 5000;
-    /* a and b are the two pictures in play; t runs 0 to 1 while b takes over from a */
+    /* a and b are the two pictures in play, and t runs from 0 to 1 while b takes over from a */
     let a = scenes[pair ? pair[0] : shown], b = pair ? scenes[pair[1]] : null, t = pair ? ease(m) : 0;
     if (up < 1) { b = a; a = bare; t = up; } if (b) dirty = true;
     if (i !== here) { here = i; due = true; told(); }
@@ -212,7 +212,7 @@ void main(){
       const l = local(s, q), seen = ease(((pair ? (s === a ? 1 - t : s === b ? t : 0) : +(s.i === shown)) - 0.3) / 0.5);      /* no words before their picture */
       for (const b of s.beats) {
         const o = soft(b.o, seen * Math.min(b.first ? 1 : ease((l - b.from) / 0.16), b === s.beats.at(-1) && s.last ? 1 : ease((b.to - l) / 0.16)), 5);
-        if (!(b.o > 0 && b.o < 1)) b.side = l < (b.from + b.to) / 2 ? 14 : -14;      /* comes from below, leaves upwards; settled before it starts to fade */
+        if (!(b.o > 0 && b.o < 1)) b.side = l < (b.from + b.to) / 2 ? 14 : -14;      /* comes from below and leaves upwards, and is settled before it starts to fade */
         if (o !== b.o) { b.o = o; b.el.style.opacity = o; b.el.style.transform = `translateY(${(1 - o) * b.side}px)`; }
         b.steps.forEach((e, k) => { const v = k ? ease((l - b.from - (b.to - b.from) * 0.62 * k / b.steps.length) / 0.12) : 1; if (v !== e.v) { e.v = v; e.style.opacity = 0.28 + 0.72 * v; } });
       }
@@ -225,7 +225,7 @@ void main(){
     window.storySound?.at(scenes, i, frameOf(scenes[i], local(scenes[i], q)), a === bare ? null : a, a === bare ? null : b, t, clamp((p - total) / 0.8)); left = false;
   }
 
-  /* ---------- scrolling stays the browser's; the picture glides after it ---------- */
+  /* ---------- scrolling stays the browser's, and the picture glides after it ---------- */
   const goal = () => clamp((scrollY - story.offsetTop) / unit, 0, total + 1);
   function loop(now) {
     if (stopped) return; requestAnimationFrame(loop);

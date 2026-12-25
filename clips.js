@@ -1,6 +1,6 @@
 /* What the page needs to know about each clip. Positions are parts of the picture's width and height (0 to 1).
    Places in a scene are counted in lines of text: 2.5 is halfway through the third line, -1 the scene's start, 99 its end.
-   frames: [place, frame of the clip]  the clip can run fast where nobody stops to read. After the last line it plays to its end in full view and rests; only then does the next scene come
+   frames: [place, frame of the clip]  the clip can run fast where nobody stops to read. After the last line it plays to its end in full view and rests. Only then does the next scene come
    wide:   [place, zoom, centre x, centre y]  the camera beside a column of text
    track:  [frame, centre x]  where to look when the screen shows only part of the width */
 window.CLIPS = {
@@ -49,7 +49,7 @@ window.CLIPS = {
       fall: [[10, 'own-crash', .95, .35], [58.5, 'own-rubble1', .6], [70.5, 'own-rubble2', .6], [79, 'own-rubble3', .6], [88.5, 'own-rubble4', .6]] },
     /* the music holds its breath while the stone is in the air: [frame, level] */
     hush: { stone: [[0, 1], [10, 1], [24, .2], [57, 0], [66, 0], [94, .5]] },
-    /* seconds. The music is 8 bars of 4 at 72 beats a minute; the song is slower, so that the crowd in the clip claps on its beat: 64 claps to the tune, 24 to the crowd */
+    /* seconds. The music is 8 bars of 4 at 72 beats a minute. The song is slower, so that the crowd in the clip claps on its beat: 64 claps to the tune, 24 to the crowd */
     loop: { 'own-valley': 16, 'own-brook': 16, 'own-sword': 16, 'own-tent': 16, 'own-robe': 16, 'own-song': 24 * 8 / 15, 'music-song': 64 * 8 / 15 }, bars: 80 / 3,
   },
 };

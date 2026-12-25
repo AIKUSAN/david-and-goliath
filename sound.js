@@ -1,5 +1,5 @@
 /* Sound is off until the reader asks for it. Each scene has its music and the sound of its own clip: the place, which goes on
-   while you read, and single moments tied to their frame. The music is one theme told nine ways: every piece follows the same clock and all but the
+   while you read, and single moments tied to their frame. The music is nine pieces, six of them one tune: every piece follows the same clock and all but the
    last share one tempo, so one can melt into the next at any moment. The song is slower, to go with the clapping in its clip. What each scene plays is written in clips.js. */
 {
 const button = document.querySelector('#sound-switch'), { beds, swell, hits, music, hush, loop, bars } = window.CLIPS.sound, ringing = new Set();
@@ -44,7 +44,7 @@ async function hit(file, level, back) {
 
 window.storySound = {
   turn,
-  /* the scene in view, the frame of its clip; while two scenes change over, both of them (a, b) and how far the second has come (t); away: 1 when the story has left the screen */
+  /* the scene in view and the frame of its clip. While two scenes change over: both of them (a, b) and how far the second has come (t). away is 1 when the story has left the screen */
   at(scenes, i, frame, a, b, t, away = 0) {
     if (!on) { past = { i, frame }; return; }
     const want = {}, now = performance.now();

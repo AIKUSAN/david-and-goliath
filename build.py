@@ -1,10 +1,10 @@
-"""Writes index.html from the verses and the scene list below, and checks that every line of scripture is word for word."""
+"""Writes index.html from page.html, scenes.json and passage.txt, and checks that every line of scripture is word for word."""
 import html, json, pathlib, re, sys
 here = pathlib.Path(__file__).parent
 verses = {}
 for l in (here / 'passage.txt').read_text(encoding='utf-8').splitlines():
     if l.strip(): ref, t = l.split(' ', 1); verses[ref] = t
-# (id, heading, clip, side, picture in words, [(verse ref, words; "|" = the next part lights up later, extra attributes)])
+# (id, heading, clip, side, picture in words, [(verse ref, words with "|" before a part that lights up later, extra attributes)])
 SCENES = json.loads((here / 'scenes.json').read_text(encoding='utf-8'))
 def check(ref, words):
     refs = [ref] if '–' not in ref else [f"{ref.split(':')[0]}:{v}" for v in range(int(ref.split(':')[1].split('–')[0]), int(ref.split('–')[1]) + 1)]
